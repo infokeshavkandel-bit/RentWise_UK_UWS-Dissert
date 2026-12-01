@@ -13,6 +13,10 @@ on:
     - cron: "0 6 2 * *"
   workflow_dispatch:
 
+# Least privilege: these jobs only read the repo and upload artifacts.
+permissions:
+  contents: read
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: these jobs only read the repo and upload artifacts.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest

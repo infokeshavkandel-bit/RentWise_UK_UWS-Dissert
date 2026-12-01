@@ -38,6 +38,10 @@ st.markdown("""<style>
  [data-testid="stMetric"]{background:#F4F8FD;border:1px solid #D5DEEA;border-radius:12px;padding:14px;}
  .disclaimer{color:#4b5563;font-size:0.85rem;}
  a:focus, button:focus {outline: 3px solid #1F3864 !important; outline-offset: 2px;}
+ /* never truncate a figure to "£1,1…" on mid-width screens: wrap labels, scale values */
+ [data-testid="stMetricLabel"] p {white-space: normal !important; overflow: visible !important;}
+ [data-testid="stMetricValue"] div {overflow: visible !important; text-overflow: clip !important;}
+ [data-testid="stMetricValue"] {font-size: clamp(1.4rem, 2.6vw, 2.25rem) !important;}
 </style>""", unsafe_allow_html=True)
 
 FRIENDLY = {"bedrooms": "Number of bedrooms", "median_annual_income": "Local income",
