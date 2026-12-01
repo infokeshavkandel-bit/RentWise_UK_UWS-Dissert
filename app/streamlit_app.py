@@ -308,8 +308,13 @@ if view == "Rent check":
         st.caption("Average: ONS PIPR, " + AS_OF + ". Median and middle half: ONS median & quartiles, "
                    + month_label((V.get("rent_quartiles") or {}).get("period")) + " (by bedrooms only). "
                    "Blank = not published.")
-        shown = tbl.map(lambda v: "—" if v is None or (isinstance(v, float) and v != v)
-                        else (f"{v:,}" if isinstance(v, int) else str(v)))
+        def cell(v):                                  # whole numbers as "1,149", never "1149.0"
+            if v is None or (isinstance(v, float) and v != v):
+                return "—"
+            if isinstance(v, (int, float)) and float(v).is_integer():
+                return f"{int(v):,}"
+            return f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+        shown = tbl.map(cell)
         st.dataframe(shown, hide_index=True, use_container_width=True)
         st.download_button("Download this table (CSV)", tbl.to_csv(index=False).encode(),
                            file_name=f"rentwise_{code}_{data.period}.csv", mime="text/csv")

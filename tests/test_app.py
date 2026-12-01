@@ -68,6 +68,15 @@ def test_other_views_render(view):
     assert not at.exception
 
 
+def test_rents_table_shows_whole_pounds_not_floats():
+    at = _search(_app(), "Leeds", "2 bed")
+    assert not at.exception
+    frames = [d.value for d in at.dataframe]
+    rents = next(f for f in frames if "Average rent (£/month)" in f.columns)
+    vals = [v for v in rents["Average rent (£/month)"] if v != "—"]
+    assert vals and not any(str(v).endswith(".0") for v in vals) and "1,149" in vals
+
+
 def test_shareable_link_opens_that_search():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(APP, default_timeout=120)
