@@ -2,7 +2,7 @@
 
 **A data-driven UK housing & long-term rental intelligence system — predict, explain, and measure affordability from open government data.**
 
-[![CI](https://github.com/hello-keshavkandel/Rentwise-Uk/actions/workflows/ci.yml/badge.svg)](https://github.com/hello-keshavkandel/Rentwise-Uk/actions/workflows/ci.yml)
+[![CI](https://github.com/infokeshavkandel-bit/RentWise_UK_UWS-Dissert/actions/workflows/ci.yml/badge.svg)](https://github.com/infokeshavkandel-bit/RentWise_UK_UWS-Dissert/actions/workflows/ci.yml)
 &nbsp;**Live app:** https://rentwiseuk.streamlit.app
 
 RentWise UK predicts long-term rental prices and residential sale prices across England & Wales, expresses rent as an **affordability measure against local incomes**, **explains every estimate with SHAP**, attaches a **calibrated confidence range**, and forecasts regional trends — all from **open data only** (ONS, HM Land Registry, data.police.uk, OpenStreetMap, Ofsted/DfE). Four interconnected ML modules feed an interactive Streamlit dashboard and a **public REST API** with accounts and rent alerts.
@@ -43,7 +43,7 @@ Official rents for every measure with affordability against your income, sale pr
 ## Quickstart
 
 ```bash
-git clone https://github.com/hello-keshavkandel/Rentwise-Uk.git && cd Rentwise-Uk
+git clone https://github.com/infokeshavkandel-bit/RentWise_UK_UWS-Dissert.git && cd RentWise_UK_UWS-Dissert
 make setup        # builds .venv with Python 3.11 + all dependencies (uses uv if installed)
 make verify       # proves it works: env, health, all tests, live API + live dashboard
 make demo         # dashboard http://localhost:8501 + API http://localhost:8000/docs, demo account included

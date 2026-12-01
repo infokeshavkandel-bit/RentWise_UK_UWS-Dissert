@@ -17,7 +17,7 @@ repo is on GitHub. No server admin needed.
 ## Steps
 1. Go to https://share.streamlit.io and sign in with GitHub.
 2. Click **New app**.
-3. Repository: `infokeshavkandel-bit/rentwise-uk`  ·  Branch: `main`.
+3. Repository: `infokeshavkandel-bit/RentWise_UK_UWS-Dissert`  ·  Branch: `main`.
 4. Main file path: `app/streamlit_app.py`.
 5. Click **Deploy**. First build installs the requirements (a few minutes).
 6. You get a public URL like `https://rentwise-uk.streamlit.app` — put this link

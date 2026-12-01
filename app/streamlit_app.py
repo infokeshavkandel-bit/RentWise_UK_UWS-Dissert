@@ -547,7 +547,7 @@ Forecasts extrapolate the official series and do not model policy changes such a
 #### Licences
 Contains public sector information licensed under the **Open Government Licence v3.0** (ONS, HM Land Registry,
 Ofsted/DfE, police.uk). Amenity counts derived from **© OpenStreetMap contributors (ODbL)**.
-Code: github.com/hello-keshavkandel/Rentwise-Uk · Built on an MSc dissertation (Group 27, UWS); product
+Code: github.com/infokeshavkandel-bit/RentWise_UK_UWS-Dissert · Built on an MSc dissertation (Group 27, UWS); product
 development by Keshav Kandel.
 """)
     st.download_button("Download all official rents (CSV)", data.all_areas_table().to_csv(index=False).encode(),

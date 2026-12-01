@@ -32,7 +32,7 @@ from typing import Callable, Optional
 
 log = logging.getLogger("rentwise.sources")
 
-UA = {"User-Agent": "RentWiseUK/2.0 (+https://github.com/hello-keshavkandel/Rentwise-Uk)"}
+UA = {"User-Agent": "RentWiseUK/2.0 (+https://github.com/infokeshavkandel-bit/RentWise_UK_UWS-Dissert)"}
 
 
 # --------------------------------------------------------------------- helpers
