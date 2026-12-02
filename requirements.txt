@@ -8,7 +8,7 @@ xgboost==2.1.1         # gradient-boosting model (our main model)
 shap==0.46.0           # explainability (why the model predicted a value)
 matplotlib==3.11.2      # static charts
 plotly==5.23.0         # interactive charts
-folium==0.17.0         # interactive maps
+folium==1.0.0         # interactive maps
 streamlit==1.54.0      # the web dashboard
 requests==2.34.2       # downloading data files over HTTP
 openpyxl==3.1.5        # reading ONS .xlsx files
