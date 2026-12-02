@@ -35,7 +35,7 @@ jobs:
       - name: Validate + write manifest
         run: python -m src.data.sources manifest
       - name: Upload data manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: data-manifest
           path: data/raw/_manifest.json
