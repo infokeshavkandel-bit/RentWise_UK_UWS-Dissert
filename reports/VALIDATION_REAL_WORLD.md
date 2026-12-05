@@ -36,7 +36,7 @@ No exceptions in any view. (Driven in a 1280 px browser; mobile layout was check
 | UK detached / flats | £1,603 / £1,377 | £1,603 / £1,377 | ✅ |
 | UK 4+ bed / 1 bed | £2,097 / £1,145 | £2,097 / £1,145 | ✅ |
 
-These are now locked in by `tests/test_validation_official.py` (15 golden checks).
+These 16 published figures are now locked in by `tests/test_validation_official.py` (13 figure checks + a ranking check; plus a full-time pay check, 15 tests in all).
 
 **Problem found — wrong statistic name.** The bulletin states that PIPR rent prices measure *"the geometric mean
 rent price for the 'average' privately-rented property"*, adjusted for the mix of homes. RentWise called them
@@ -46,7 +46,7 @@ rent"**, with a plain explanation (rents actually paid, new and existing tenanci
 **New source to add next.** On 18 November 2026 ONS launched a separate *Private rent price median and
 quartiles, England and Wales* dataset (snapshot medians and quartiles by area and bedrooms). It answers "what
 range should I expect to pay?" — ideal for renters. ONS advises: PIPR for change over time, medians/quartiles for
-comparing places at one point in time. Recommended for the next release (needs a manual download).
+comparing places at one point in time. Recommended for the next release (needs a manual download). **Done:** integrated on 27 Nov 2026, see §3a.
 
 ## 3. Earnings and affordability
 
@@ -139,7 +139,7 @@ backtest shows the model over-forecast by about 1% at 12 months in the most rece
 | Golden tests against the ONS bulletin and ASHE | `tests/test_validation_official.py` |
 | Pipeline builds earnings automatically | `run_real_pipeline.py`, `make rents` |
 
-Tests: **181 passed**, 2 skipped (Python 3.11, pinned). 
+Tests at the time of this report: **181 passed**, 2 skipped (Python 3.11, pinned). Current count: 191 passed (Dec 2026), run by CI on every push. 
 
 ## 8. Guidance for real users (now reflected in the app)
 
