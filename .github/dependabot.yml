@@ -12,8 +12,6 @@ updates:
       - dependency-name: "scikit-learn"   # fallback model pickle is version-matched
       - dependency-name: "numpy"          # pandas/pyarrow/xgboost pins built on NumPy 1.26
         update-types: ["version-update:semver-major"]
-      - dependency-name: "pillow"         # every Streamlit release caps pillow < 13
-        update-types: ["version-update:semver-major"]
       - dependency-name: "pyarrow"        # pyarrow >= 25 requires NumPy 2
         versions: [">=25"]
       - dependency-name: "duckdb"         # the committed store file is built with duckdb 1.x
