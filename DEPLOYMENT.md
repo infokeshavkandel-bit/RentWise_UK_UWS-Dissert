@@ -82,6 +82,28 @@ git add data/processed/rentwise.duckdb data/processed/*.csv
 committed store and CSVs drift apart. Keep `duckdb` pinned in `requirements.txt`
 (currently 1.5.6) — newer DuckDB reads older store files, but not the reverse.
 
+## Monthly official-data refresh (runbook)
+
+ONS publishes *Private rent and house prices, UK* monthly at 9:30am (dates on the ONS release calendar). Each
+release adds one month of PIPR rents. Rehearsed end to end on 7 Dec 2026: about one minute, and a rebuild from the
+same inputs reproduces the same data (only "generated on" dates change).
+
+1. **Download** the new PIPR monthly workbook from
+   https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics
+   and save it as `data/raw/ons_pipr_monthly_<yyyy-mm>.xlsx` (release month). The newest data month is used automatically.
+2. **Rent ranges:** check https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales.
+   If there is a newer edition, replace `data/raw/privaterentpricemedianandquartilesenglandandwales.xlsx`; if not,
+   keep the current snapshot (the app shows its month).
+3. **Rebuild:** `make rents && make forecast && make store`.
+4. **Update the ONS golden checks** in `tests/test_validation_official.py` from the new bulletin (UK, England, Wales
+   average rent and annual change; London and North East rent; highest/lowest regional growth; UK detached, flat,
+   4+ bed, 1 bed; highest local rent; highest outside London) and set the expected period. **Do not skip this:** the
+   checks skip, rather than fail, when the data month changes, so an un-updated file would hide a mismatch.
+5. **Verify:** `make verify` must PASS with the golden checks *running*, not skipped
+   (`.venv/bin/python -m pytest -q tests/test_validation_official.py` → 15 passed).
+6. **Publish:** commit the new processed files, `models/rent_forecasts.json`, `reports/rent_forecast_summary.md` and
+   the updated test; push; **Manage app → Reboot**; open `/?area=Leeds&home=2+bed` and check the month and figures.
+
 ## Deployed rent model (Modules 2 + 3)
 
 The live estimator uses `models/rent_xgb_spatial.json` (portable XGBoost JSON) + `models/rent_model_meta.json`
