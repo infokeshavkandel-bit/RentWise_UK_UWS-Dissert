@@ -16,6 +16,10 @@ updates:
         versions: [">=25"]
       - dependency-name: "shap"           # shap >= 0.50 requires NumPy 2
         versions: [">=0.50"]
+      - dependency-name: "pandas"         # pandas 3 needs code changes + NumPy 2 (CI fails); stay on 2.x
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "statsmodels"    # 0.15 changes the forecast fit (80% coverage 71% -> 68%); upgrade deliberately:
+        versions: [">=0.15"]               # re-run `make forecast`, then update docs/portfolio figures
       - dependency-name: "duckdb"         # the committed store file is built with duckdb 1.x
         update-types: ["version-update:semver-major"]
     groups:

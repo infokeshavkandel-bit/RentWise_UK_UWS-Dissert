@@ -5,17 +5,17 @@ pandas==2.2.2          # tables / data manipulation (the workhorse)
 numpy==1.26.4          # numerical arrays, maths
 scikit-learn==1.5.1    # ML: Ridge, Random Forest, metrics, train/test split
 xgboost==2.1.1         # gradient-boosting model (our main model)
-shap==0.46.0           # explainability (why the model predicted a value)
+shap==0.49.1           # explainability (why the model predicted a value)
 matplotlib==3.11.2      # static charts
 plotly==7.2.0         # interactive charts
 folium==1.0.0         # interactive maps
 streamlit==1.68.0      # the web dashboard (1.68 allows pillow 13)
 requests==2.34.2       # downloading data files over HTTP
 openpyxl==3.1.5        # reading ONS .xlsx files
-jupyter==1.0.0         # notebooks for exploration
+jupyter==1.1.1         # notebooks for exploration
 statsmodels==0.14.2   # ARIMA / time-series forecasting (Module 4)
 pytest==9.2.0          # security audit Dec 2026 (was 8.2.2)
 duckdb==1.5.6          # processed-data store (Milestone 2)
 python-dotenv==1.2.4     # load .env (EPC creds etc.)
-pyarrow==23.0.1        # parquet + Streamlit tables. Pinned: newer pyarrow needs NumPy 2, we pin 1.26.4
+pyarrow==24.0.0        # parquet + Streamlit tables. Pinned: newer pyarrow needs NumPy 2, we pin 1.26.4
 pillow==13.0.0         # security: fixes 43 advisories open on 12.x (Dec 2026)

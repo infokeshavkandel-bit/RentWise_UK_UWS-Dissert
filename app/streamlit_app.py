@@ -384,6 +384,8 @@ if view == "Rent check":
             ax.text(v, i, f" {'+' if v >= 0 else '−'}£{abs(v):.0f} ", va="center",
                     ha="left" if v >= 0 else "right", fontsize=8)
         ax.axvline(0, color="#333", linewidth=0.8)
+        span = max(abs(v) for v in values) or 1                 # room for the £ labels at both ends
+        ax.set_xlim(min(0, min(values)) - 0.18 * span, max(0, max(values)) + 0.18 * span)
         ax.set_xlabel("Impact on the model's estimate (£/month)"); ax.set_title("Top factors (SHAP)")
         fig.tight_layout(); st.pyplot(fig)
         with st.expander("Read the explanation in words"):
