@@ -18,8 +18,8 @@ updates:
         versions: [">=0.50"]
       - dependency-name: "pandas"         # pandas 3 needs code changes + NumPy 2 (CI fails); stay on 2.x
         update-types: ["version-update:semver-major"]
-      - dependency-name: "statsmodels"    # 0.15 changes the forecast fit (80% coverage 71% -> 68%); upgrade deliberately:
-        versions: [">=0.15"]               # re-run `make forecast`, then update docs/portfolio figures
+      - dependency-name: "statsmodels"    # any version after 0.14.2 (even 0.14.6) changes the forecast fit; upgrade
+        versions: [">0.14.2"]              # deliberately: re-run `make forecast`, then update docs/portfolio figures
       - dependency-name: "duckdb"         # the committed store file is built with duckdb 1.x
         update-types: ["version-update:semver-major"]
     groups:
