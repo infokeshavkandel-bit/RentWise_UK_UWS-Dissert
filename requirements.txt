@@ -7,7 +7,7 @@ scikit-learn==1.5.1    # ML: Ridge, Random Forest, metrics, train/test split
 xgboost==2.1.1         # gradient-boosting model (our main model)
 shap==0.46.0           # explainability (why the model predicted a value)
 matplotlib==3.11.2      # static charts
-plotly==5.23.0         # interactive charts
+plotly==7.2.0         # interactive charts
 folium==1.0.0         # interactive maps
 streamlit==1.68.0      # the web dashboard (1.68 allows pillow 13)
 requests==2.34.2       # downloading data files over HTTP
