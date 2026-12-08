@@ -1,7 +1,7 @@
 # RentWise UK — Python dependencies
 # Install with:  pip install -r requirements.txt
 
-pandas==2.2.2          # tables / data manipulation (the workhorse)
+pandas==3.1.2          # tables / data manipulation (the workhorse)
 numpy==1.26.4          # numerical arrays, maths
 scikit-learn==1.5.1    # ML: Ridge, Random Forest, metrics, train/test split
 xgboost==2.1.1         # gradient-boosting model (our main model)
