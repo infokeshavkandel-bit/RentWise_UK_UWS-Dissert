@@ -2,5 +2,5 @@
 #   pip install -r requirements.txt -r requirements-api.txt
 # Pinned to the versions tested with `make verify` (Dec 2026 security audit).
 fastapi==0.165.1         # web framework + OpenAPI docs (/docs)
-uvicorn[standard]==0.55.0  # ASGI server
+uvicorn[standard]==0.56.0  # ASGI server
 httpx==0.29.0            # used by FastAPI's TestClient in the test suite
